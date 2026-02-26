@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Portfolio Builder – Create Your Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/builder.css') }}"/>
+</head>
+<body>
+
+<!-- ░░ BG ░░ -->
+<div class="bg-orbs">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+</div>
+
+<!-- ░░ HEADER ░░ -->
+<header class="site-header">
+  <div class="header-inner">
+    <div class="logo">
+      <i class="fas fa-layer-group"></i>
+      <span>Portfolio<strong>Builder</strong></span>
+    </div>
+    <div class="header-right">
+      <span class="step-label">Step <span id="headerStep">1</span> of 5</span>
+    </div>
+  </div>
+</header>
+
+<!-- ░░ MAIN LAYOUT ░░ -->
+<main class="builder-layout">
+
+  <!-- ── LEFT: Stepper + Form ── -->
+  <div class="builder-form-panel">
+
+    <!-- Progress Steps -->
+    <div class="stepper" id="stepper">
+      <div class="step active" data-step="1">
+        <div class="step-circle"><i class="fas fa-user"></i></div>
+        <span>Profile</span>
+      </div>
+      <div class="step-connector"></div>
+      <div class="step" data-step="2">
+        <div class="step-circle"><i class="fas fa-code"></i></div>
+        <span>Skills</span>
+      </div>
+      <div class="step-connector"></div>
+      <div class="step" data-step="3">
+        <div class="step-circle"><i class="fas fa-briefcase"></i></div>
+        <span>Projects</span>
+      </div>
+      <div class="step-connector"></div>
+      <div class="step" data-step="4">
+        <div class="step-circle"><i class="fas fa-history"></i></div>
+        <span>Experience</span>
+      </div>
+      <div class="step-connector"></div>
+      <div class="step" data-step="5">
+        <div class="step-circle"><i class="fas fa-palette"></i></div>
+        <span>Style</span>
+      </div>
+    </div>
+
+    <!-- ── STEP 1: Profile ── -->
+    <div class="form-step active" id="step-1">
+      <div class="step-header">
+        <h2><i class="fas fa-user"></i> Personal Info</h2>
+        <p>Tell the world who you are</p>
+      </div>
+      <div class="form-grid">
+        <div class="fg fg-full">
+          <label>Full Name <span class="req">*</span></label>
+          <input type="text" id="p_name" placeholder="e.g. Alex Johnson" maxlength="60"/>
+        </div>
+        <div class="fg">
+          <label>Job Title <span class="req">*</span></label>
+          <input type="text" id="p_title" placeholder="e.g. Full Stack Developer"/>
+        </div>
+        <div class="fg">
+          <label>Location</label>
+          <input type="text" id="p_location" placeholder="e.g. New York, USA"/>
+        </div>
+        <div class="fg">
+          <label>Email</label>
+          <input type="email" id="p_email" placeholder="you@example.com"/>
+        </div>
+        <div class="fg">
+          <label>Phone</label>
+          <input type="text" id="p_phone" placeholder="+1 (555) 000-0000"/>
+        </div>
+        <div class="fg fg-full">
+          <label>About / Bio <span class="req">*</span></label>
+          <textarea id="p_about" rows="4" placeholder="Write a short paragraph about yourself, your passion, and what you do…"></textarea>
+          <span class="char-count" id="aboutCount">0 / 400</span>
+        </div>
+        <div class="fg">
+          <label>GitHub URL</label>
+          <input type="url" id="p_github" placeholder="https://github.com/username"/>
+        </div>
+        <div class="fg">
+          <label>LinkedIn URL</label>
+          <input type="url" id="p_linkedin" placeholder="https://linkedin.com/in/username"/>
+        </div>
+      
+        <div class="fg">
+          <label>Twitter </label>
+          <input type="url" id="p_twitter" placeholder="https://twitter.com/username"/>
+        </div>
+        <div class="fg fg-full">
+          <label>Profile Photo <span class="hint">(shown in avatar)</span></label>
+          <div class="photo-upload-wrap">
+            <input type="file" id="p_photo" accept="image/jpeg,image/png,image/webp,image/gif" class="photo-input"/>
+            <div class="photo-preview" id="photoPreview">
+              <i class="fas fa-user"></i>
+              <span>Click to upload photo</span>
+            </div>
+            <button type="button" class="photo-remove hidden" id="photoRemove"><i class="fas fa-times"></i> Remove</button>
+          </div>
+        </div>
+        <div class="fg fg-full">
+          <label>Profile Initials <span class="hint">(fallback if no photo)</span></label>
+          <input type="text" id="p_initials" placeholder="e.g. AJ" maxlength="3"/>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── STEP 2: Skills ── -->
+    <div class="form-step" id="step-2">
+      <div class="step-header">
+        <h2><i class="fas fa-code"></i> Skills & Technologies</h2>
+        <p>Add your technical skills with proficiency levels</p>
+      </div>
+      <div id="skillsList" class="items-list"></div>
+      <button class="add-btn" id="addSkillBtn">
+        <i class="fas fa-plus"></i> Add Skill
+      </button>
+      <div class="fg fg-full" style="margin-top:28px;">
+        <label>Tools & Technologies <span class="hint">(comma-separated)</span></label>
+        <input type="text" id="p_tools" placeholder="e.g. Git, Docker, Figma, AWS, VS Code"/>
+      </div>
+    </div>
+
+    <!-- ── STEP 3: Projects ── -->
+    <div class="form-step" id="step-3">
+      <div class="step-header">
+        <h2><i class="fas fa-briefcase"></i> Projects</h2>
+        <p>Showcase your best work</p>
+      </div>
+      <div id="projectsList" class="items-list"></div>
+      <button class="add-btn" id="addProjectBtn">
+        <i class="fas fa-plus"></i> Add Project
+      </button>
+    </div>
+
+    <!-- ── STEP 4: Experience & Education ── -->
+    <div class="form-step" id="step-4">
+      <div class="step-header">
+        <h2><i class="fas fa-history"></i> Experience & Education</h2>
+        <p>Your professional journey</p>
+      </div>
+      <h3 class="sub-section-title"><i class="fas fa-building"></i> Work Experience</h3>
+      <div id="expList" class="items-list"></div>
+      <button class="add-btn" id="addExpBtn">
+        <i class="fas fa-plus"></i> Add Experience
+      </button>
+      <h3 class="sub-section-title" style="margin-top:32px;"><i class="fas fa-graduation-cap"></i> Education</h3>
+      <div id="eduList" class="items-list"></div>
+      <button class="add-btn" id="addEduBtn">
+        <i class="fas fa-plus"></i> Add Education
+      </button>
+    </div>
+
+    <!-- ── STEP 5: Style ── -->
+    <div class="form-step" id="step-5">
+      <div class="step-header">
+        <h2><i class="fas fa-palette"></i> Choose Your Style</h2>
+        <p>Pick a theme and color for your portfolio</p>
+      </div>
+
+      <div class="fg fg-full">
+        <label>Color Accent</label>
+        <div class="color-swatches" id="colorSwatches">
+          <div class="swatch active" data-color="#7c3aed" style="background:#7c3aed;" title="Purple"></div>
+          <div class="swatch" data-color="#2563eb" style="background:#2563eb;" title="Blue"></div>
+          <div class="swatch" data-color="#059669" style="background:#059669;" title="Green"></div>
+          <div class="swatch" data-color="#dc2626" style="background:#dc2626;" title="Red"></div>
+          <div class="swatch" data-color="#d97706" style="background:#d97706;" title="Amber"></div>
+          <div class="swatch" data-color="#db2777" style="background:#db2777;" title="Pink"></div>
+          <div class="swatch" data-color="#0891b2" style="background:#0891b2;" title="Cyan"></div>
+          <div class="swatch custom-swatch" title="Custom color">
+            <i class="fas fa-eye-dropper"></i>
+            <input type="color" id="customColor" value="#7c3aed"/>
+          </div>
+        </div>
+      </div>
+
+      <div class="fg fg-full" style="margin-top:24px;">
+        <label>Theme</label>
+        <div class="theme-options" id="themeOptions">
+          <label class="theme-opt active" data-theme="dark">
+            <div class="theme-preview dark-prev">
+              <div class="tp-nav"></div>
+              <div class="tp-hero"></div>
+              <div class="tp-cards"><div></div><div></div><div></div></div>
+            </div>
+            <span><i class="fas fa-moon"></i> Dark</span>
+          </label>
+          <label class="theme-opt" data-theme="light">
+            <div class="theme-preview light-prev">
+              <div class="tp-nav"></div>
+              <div class="tp-hero"></div>
+              <div class="tp-cards"><div></div><div></div><div></div></div>
+            </div>
+            <span><i class="fas fa-sun"></i> Light</span>
+          </label>
+          <label class="theme-opt" data-theme="glass">
+            <div class="theme-preview glass-prev">
+              <div class="tp-nav"></div>
+              <div class="tp-hero"></div>
+              <div class="tp-cards"><div></div><div></div><div></div></div>
+            </div>
+            <span><i class="fas fa-circle-half-stroke"></i> Glass</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="fg fg-full" style="margin-top:24px;">
+        <label>Font Style</label>
+        <div class="font-options" id="fontOptions">
+          <button class="font-opt active" data-font="inter">Aa <span>Inter</span></button>
+          <button class="font-opt" data-font="poppins" style="font-family:'Poppins',sans-serif;">Aa <span>Poppins</span></button>
+          <button class="font-opt" data-font="roboto"  style="font-family:'Roboto',sans-serif;">Aa <span>Roboto</span></button>
+          <button class="font-opt" data-font="mono"    style="font-family:'Courier New',monospace;">Aa <span>Mono</span></button>
+        </div>
+      </div>
+
+      <!-- Final Summary -->
+      <div class="summary-box" id="summaryBox">
+        <h4><i class="fas fa-check-circle"></i> Ready to Generate!</h4>
+        <div id="summaryContent"></div>
+      </div>
+    </div>
+
+    <!-- ── Navigation Buttons ── -->
+    <div class="form-nav">
+      <button class="nav-btn btn-back" id="backBtn" disabled>
+        <i class="fas fa-arrow-left"></i> Back
+      </button>
+      <button class="nav-btn btn-next" id="nextBtn">
+        Next <i class="fas fa-arrow-right"></i>
+      </button>
+      <button class="nav-btn btn-generate hidden" id="generateBtn">
+        <i class="fas fa-magic"></i> Generate Portfolio
+      </button>
+    </div>
+
+  </div><!-- /builder-form-panel -->
+
+  <!-- ── RIGHT: Live Preview ── -->
+  <div class="builder-preview-panel" id="previewPanel">
+    <div class="preview-header">
+      <span><i class="fas fa-eye"></i> Live Preview</span>
+      <div class="preview-actions">
+        <button class="preview-toggle-btn" id="mobileToggle" title="Toggle preview">
+          <i class="fas fa-mobile-alt"></i>
+        </button>
+        <button class="preview-refresh" id="refreshPreview" title="Refresh">
+          <i class="fas fa-sync-alt"></i>
+        </button>
+      </div>
+    </div>
+    <div class="preview-frame-wrap" id="previewWrap">
+      <div class="preview-placeholder" id="previewPlaceholder">
+        <i class="fas fa-layer-group"></i>
+        <p>Fill in your details<br/>to see a live preview</p>
+      </div>
+      <iframe id="previewIframe" class="hidden" title="Portfolio Preview"></iframe>
+    </div>
+  </div>
+
+</main>
+
+<!-- ░░ GENERATE MODAL ░░ -->
+<div class="modal-overlay hidden" id="modalOverlay">
+  <div class="modal" id="modal">
+    <!-- Generating state -->
+    <div class="modal-state" id="modalGenerating">
+      <div class="modal-spinner">
+        <div class="spinner-ring"></div>
+        <i class="fas fa-layer-group spinner-icon"></i>
+      </div>
+      <h3>Generating your portfolio…</h3>
+      <p>Crafting a beautiful page just for you</p>
+      <div class="modal-progress"><div class="modal-progress-fill" id="modalProgressFill"></div></div>
+    </div>
+    <!-- Done state -->
+    <div class="modal-state hidden" id="modalDone">
+      <div class="modal-success-icon">
+        <i class="fas fa-check"></i>
+      </div>
+      <h3>Your Portfolio is Ready! 🎉</h3>
+      <p id="modalName"></p>
+      <div class="modal-link-wrap">
+        <label class="modal-link-label">Your portfolio link</label>
+        <div class="modal-link-row">
+          <input type="text" readonly id="modalPortfolioUrl" class="modal-link-input" />
+          <button type="button" class="btn-modal btn-copy" id="modalCopyLink" title="Copy link">
+            <i class="fas fa-copy"></i> Copy
+          </button>
+        </div>
+      </div>
+      <div class="modal-rename-wrap">
+        <label class="modal-link-label">Rename portfolio</label>
+        <div class="modal-link-row">
+          <input type="text" id="modalRenameInput" class="modal-link-input" placeholder="Portfolio name" />
+          <button type="button" class="btn-modal btn-rename" id="modalRenameBtn">
+            <i class="fas fa-edit"></i> Rename
+          </button>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <a href="#" class="btn-modal btn-preview-full" id="modalViewWebsite" target="_blank">
+          <i class="fas fa-globe"></i> View on Website
+        </a>
+        <a href="#" class="btn-modal btn-preview-full" id="modalPreviewFull" target="_blank">
+          <i class="fas fa-external-link-alt"></i> Open Preview
+        </a>
+        <button type="button" class="btn-modal btn-share" id="modalShare">
+          <i class="fas fa-share-alt"></i> Share
+        </button>
+        <a href="#" class="btn-modal btn-download" id="modalDownload">
+          <i class="fas fa-download"></i> Download HTML
+        </a>
+      </div>
+      <button class="modal-close" id="modalClose">
+        <i class="fas fa-times"></i> Close & Edit More
+      </button>
+    </div>
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/builder.js') }}"></script>
+</body>
+</html>
+

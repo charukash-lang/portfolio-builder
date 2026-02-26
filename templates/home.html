@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>PortfolioBuilder</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+/* ===== RESET ===== */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body{
+    height:100vh;
+    background: radial-gradient(circle at 20% 20%, #0f172a, #020617);
+    color:white;
+}
+
+/* ===== NAVBAR ===== */
+.navbar{
+    display:flex;
+    align-items:center;
+    padding:20px 60px;
+    font-size:20px;
+    font-weight:600;
+}
+
+.logo{
+    color:#60a5fa;
+}
+
+/* ===== HERO ===== */
+.hero{
+    height:85vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
+}
+
+.hero h1{
+    font-size:48px;
+    font-weight:700;
+    margin-bottom:20px;
+    line-height:1.2;
+}
+
+.highlight{
+    background: linear-gradient(90deg,#8b5cf6,#06b6d4);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.hero p{
+    color:#94a3b8;
+    max-width:650px;
+    font-size:18px;
+    margin-bottom:40px;
+}
+
+/* ===== BUTTON ===== */
+.btn{
+    background: linear-gradient(90deg,#8b5cf6,#06b6d4);
+    border:none;
+    padding:16px 32px;
+    border-radius:999px;
+    color:white;
+    font-size:18px;
+    font-weight:600;
+    cursor:pointer;
+    box-shadow:0 0 25px rgba(139,92,246,0.5);
+    transition:0.3s;
+    text-decoration:none;
+}
+
+.btn:hover{
+    transform:translateY(-2px);
+    box-shadow:0 0 35px rgba(139,92,246,0.8);
+}
+</style>
+</head>
+
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<div class="navbar">
+    <div class="logo">PortfolioBuilder</div>
+</div>
+
+<!-- ===== HERO SECTION ===== -->
+<section class="hero">
+    <h1>
+        Create your <span class="highlight">portfolio</span><br>
+        in minutes
+    </h1>
+
+    <p>
+        Build a professional portfolio with profile, skills, projects, and contact—
+        then share one link.
+    </p>
+
+    <!-- Flask route link -->
+    <a href="/builder" class="btn">🚀 Portfolio Builder</a>
+</section>
+
+</body>
+</html>
